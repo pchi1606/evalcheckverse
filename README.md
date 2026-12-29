@@ -14,8 +14,11 @@ pip install "evalcheckverse[faith]"
 ```
 
 The plain install brings in benchtruthai, parseaudit, and
-detectaudit. The all option also brings in cueaudit and
-faithcheck-ai. You can still install any one member on its own.
+detectaudit on Python 3.10 to 3.13. The cue and all options also
+bring in cueaudit, which currently supports Python 3.11 and 3.12
+only, so use those options on Python 3.11 or 3.12. The faith
+option brings in faithcheck-ai. You can still install any one
+member on its own.
 
 judgeaudit is the R sister package. It lives on CRAN, so pip cannot
 install it. Install it from CRAN in R.
@@ -47,8 +50,9 @@ evalcheckverse --versions
 evalcheckverse --cite parseaudit
 ```
 
-Import each member by its own name, as before. This package does
-not copy member functions into one shared name space.
+Import each member by its own name, as before. One exception:
+the faithcheck-ai distribution imports as faithcheckai. This
+package does not copy member functions into one shared name space.
 
 ## Citation
 
@@ -65,4 +69,8 @@ do not prove that anyone uses a member.
 
 ## License
 
-MIT. Each member keeps its own license and release record.
+MIT for this umbrella. Each member keeps its own license and release
+record. The plain install includes benchtruthai, whose bundled data
+records include CC-BY-SA-4.0 and CC-BY-NC-4.0 (non-commercial)
+material; see benchtruthai's NOTICES before commercial use. The
+umbrella code itself is MIT.

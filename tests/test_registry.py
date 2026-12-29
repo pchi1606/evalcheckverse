@@ -99,3 +99,19 @@ def test_cli_versions_and_cite(capsys):
     assert "benchtruthai" in capsys.readouterr().out
     assert main(["--cite", "detectaudit"]) == 0
     assert "detectaudit itself" in capsys.readouterr().out
+
+
+def test_members_unhashable_status():
+    """An unhashable status raises ValueError, not TypeError."""
+    import pytest
+    with pytest.raises(ValueError):
+        members(["released"])
+
+
+def test_cli_bad_cite_is_clean_error(capsys):
+    """A typo in --cite exits via argparse, not a traceback."""
+    import pytest
+    from evalcheckverse.cli import main
+    with pytest.raises(SystemExit) as exc:
+        main(["--cite", "parseadit"])
+    assert exc.value.code == 2

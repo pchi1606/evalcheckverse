@@ -34,7 +34,8 @@ STATUSES = {"released"}
 
 def members(status=None):
     """Return members, optionally filtered by one known status."""
-    if status is not None and status not in STATUSES:
+    if status is not None and (not isinstance(status, str)
+                               or status not in STATUSES):
         raise ValueError(status)
     return [member for member in MEMBERS if status is None or member.status == status]
 

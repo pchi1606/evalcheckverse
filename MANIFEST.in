@@ -1,0 +1,2 @@
+include README.md LICENSE CITATION.cff
+recursive-include tests *.py

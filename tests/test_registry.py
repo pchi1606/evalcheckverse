@@ -1,6 +1,7 @@
 """Tests for the member registry and its release honesty rules."""
 
 from evalcheckverse import MEMBERS, get, members
+from evalcheckverse.registry import Member, install_link_ok
 
 
 def test_unique_names():
@@ -50,7 +51,20 @@ def test_released_links():
 
 
 def test_local_no_link():
-    """No non released member carries a public release link."""
+    """A constructed local member carries no public release link."""
+    local = Member("example", "q?", "local", "Cite example itself",
+                   "local", kind="listed")
+    assert install_link_ok(local)
+    bad = Member("example", "q?", "local", "Cite example itself",
+                 "https://example.invalid/", kind="listed")
+    assert not install_link_ok(bad)
+    http = Member("example", "q?", "local", "Cite example itself",
+                  "http://example.invalid/", kind="listed")
+    assert not install_link_ok(http)
+    bare = Member("example", "q?", "released", "Cite example itself",
+                  "https://", kind="listed")
+    assert not install_link_ok(bare)
+    assert all(install_link_ok(member) for member in MEMBERS)
     assert all(
         not member.install.startswith("https://")
         for member in MEMBERS
@@ -115,3 +129,33 @@ def test_cli_bad_cite_is_clean_error(capsys):
     with pytest.raises(SystemExit) as exc:
         main(["--cite", "parseadit"])
     assert exc.value.code == 2
+
+
+def test_cli_help_and_listing(capsys):
+    """Help and the plain listing name every member."""
+    import pytest
+    from evalcheckverse.cli import main
+    with pytest.raises(SystemExit) as exc:
+        main(["--help"])
+    assert exc.value.code == 0
+    out = capsys.readouterr().out
+    assert "--versions" in out and "--cite" in out
+    assert main([]) == 0
+    out = capsys.readouterr().out
+    assert all(member.name in out for member in MEMBERS)
+
+
+def test_get_unknown_and_cite_unknown():
+    """Unknown names raise KeyError, never a silent default."""
+    import pytest
+    from evalcheckverse import cite
+    with pytest.raises(KeyError):
+        get("nope")
+    with pytest.raises(KeyError):
+        cite("nope")
+
+
+def test_version_is_current():
+    """The package version is 0.1.2 in this tree."""
+    import evalcheckverse
+    assert evalcheckverse.__version__ == "0.1.2"

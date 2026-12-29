@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "evalcheckverse"
-version = "0.1.1"
+version = "0.1.2"
 description = "One install for separate and citable AI evaluation audit packages"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -28,7 +28,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-cue = ["cueaudit>=0.1.4,<0.2"]
+cue = ["cueaudit>=0.1.4,<0.2; python_version >= '3.11' and python_version < '3.13'"]
 faith = ["faithcheck-ai>=0.1.2,<0.2"]
 all = ["evalcheckverse[cue,faith]"]
 

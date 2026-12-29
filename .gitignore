@@ -3,3 +3,13 @@ __pycache__/
 dist/
 build/
 *.egg-info/
+LANE-C-CHECKPOINT-DEC28.md
+OUTBOUND-GATE-*.md
+PYPI-PREP-DEC28.md
+RESEAT-PACKET-DEC28.md
+TRADEMARK-CHECK-DEC28.md
+VALIDATION.md
+docs/
+test-03-plagiarism-screen.md
+test-59-benchmark-evidence.md
+test-60-package-hygiene.md

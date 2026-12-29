@@ -2,5 +2,5 @@
 
 from .registry import MEMBERS, Member, cite, get, members, versions
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 __all__ = ["MEMBERS", "Member", "cite", "get", "members", "versions", "__version__"]

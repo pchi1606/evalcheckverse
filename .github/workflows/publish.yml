@@ -25,15 +25,20 @@ jobs:
         with:
           python-version: "3.12"
       - name: Check release tag matches package version
-        if: github.event_name == 'release'
         env:
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
           python - <<'PY'
-          import os, sys, tomllib
+          import os, re, sys, tomllib
           with open("pyproject.toml", "rb") as f:
               version = tomllib.load(f)["project"]["version"]
           expected = f"v{version}"
+          init = open("src/evalcheckverse/__init__.py").read()
+          init_version = re.search(r'__version__ = "([^"]+)"', init).group(1)
+          cff = open("CITATION.cff").read()
+          cff_version = re.search(r"^version: (.+)$", cff, re.M).group(1).strip()
+          if init_version != version or cff_version != version:
+              sys.exit(f"Version drift: pyproject {version}, __init__ {init_version}, CITATION {cff_version}")
           tag = os.environ["RELEASE_TAG"]
           if tag != expected:
               sys.exit(f"Release tag {tag!r} does not match package version tag {expected!r}")
@@ -48,6 +53,15 @@ jobs:
           python -m pip install --upgrade build twine
           python -m build
           python -m twine check dist/*
+          python -m pip install --no-deps dist/*.whl
+          evalcheckverse --versions
+          evalcheckverse --cite parseaudit
+          cd /tmp && python -m pytest "$GITHUB_WORKSPACE/tests" -p no:cacheprovider -o pythonpath= -q
+          python -m venv /tmp/clean-all
+          /tmp/clean-all/bin/pip install --upgrade pip
+          for wheel in "$GITHUB_WORKSPACE"/dist/*.whl; do /tmp/clean-all/bin/pip install "$wheel[all]"; done
+          /tmp/clean-all/bin/pip check
+          /tmp/clean-all/bin/evalcheckverse --versions
       - uses: actions/upload-artifact@v4
         with:
           name: dist

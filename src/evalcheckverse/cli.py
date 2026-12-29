@@ -10,12 +10,14 @@ from .registry import MEMBERS, STATUSES, cite, members, versions
 def main(argv=None):
     """List members, optionally filtered by status, as text or JSON."""
     parser = argparse.ArgumentParser(prog="evalcheckverse")
-    parser.add_argument("--status", choices=sorted(STATUSES))
+    parser.add_argument("--status", choices=sorted(STATUSES),
+                        help="member status filter; released is the only status today")
     parser.add_argument("--json", action="store_true")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--versions", action="store_true")
     group.add_argument("--cite", nargs="?", const="", metavar="NAME",
-                       choices=[""] + [m.name for m in MEMBERS])
+                       choices=[""] + [m.name for m in MEMBERS],
+                       help="member name; omit NAME for all members")
     args = parser.parse_args(argv)
     if (args.versions or args.cite is not None) and (
             args.status is not None or args.json):

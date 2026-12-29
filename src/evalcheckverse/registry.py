@@ -21,15 +21,23 @@ class Member:
 
 
 MEMBERS = (
-    Member("benchtruthai", "Do benchmark ground truth labels hold up when solved again?", "released", "Cite benchtruthai itself, version used", "https://pypi.org/project/benchtruthai/", kind="core", distribution="benchtruthai"),
+    Member("benchtruthai", "Do benchmark labels hold up when checked again?", "released", "Cite benchtruthai itself, version used", "https://pypi.org/project/benchtruthai/", kind="core", distribution="benchtruthai"),
     Member("parseaudit", "Does parsed AI output keep meaning, sign, unit, and row?", "released", "Cite parseaudit itself, version used", "https://pypi.org/project/parseaudit/", kind="core", distribution="parseaudit"),
-    Member("detectaudit", "Does a detector verdict hold on held out data?", "released", "Cite detectaudit itself, version used", "https://pypi.org/project/detectaudit/", kind="core", distribution="detectaudit"),
+    Member("detectaudit", "Does a detector verdict hold on data it has not seen?", "released", "Cite detectaudit itself, version used", "https://pypi.org/project/detectaudit/", kind="core", distribution="detectaudit"),
     Member("cueaudit", "Do evaluation cues leak the answer?", "released", "Cite cueaudit itself, version used", "https://pypi.org/project/cueaudit/", kind="extra", distribution="cueaudit"),
     Member("faithcheck-ai", "Does the explanation match the evidence?", "released", "Cite faithcheck-ai itself, version used", "https://pypi.org/project/faithcheck-ai/", kind="extra", distribution="faithcheck-ai"),
     Member("judgeaudit", "Can an LLM judge be trusted, and how far?", "released", "Cite judgeaudit itself; CRAN DOI 10.32614/CRAN.package.judgeaudit", "https://CRAN.R-project.org/package=judgeaudit", kind="sister", distribution=""),
 )
 
 STATUSES = {"released"}
+
+
+def install_link_ok(member):
+    """Released members carry a public link; others must not."""
+    if member.status == "released":
+        return (member.install.startswith("https://")
+                and len(member.install) > len("https://"))
+    return "://" not in member.install
 
 
 def members(status=None):

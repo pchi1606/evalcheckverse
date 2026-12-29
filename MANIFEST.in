@@ -1,2 +1,2 @@
-include README.md LICENSE CITATION.cff
+include README.md LICENSE CITATION.cff CHANGELOG.md
 recursive-include tests *.py

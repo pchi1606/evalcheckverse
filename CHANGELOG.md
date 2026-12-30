@@ -1,9 +1,13 @@
 # Changelog
 
-## 0.1.2 (unreleased)
+## 0.1.3 (2026-12-29)
 
-Release date is set on the release day. CITATION.cff
-date-released must match that day before tagging.
+- Clearer description: three core packages, two extras, simple
+  one line detail for every member, judgeaudit as R sister.
+- Screenshots for the Python packages in the README.
+- Docs only. No code behavior or member list change.
+
+## 0.1.2 (2026-12-29)
 
 - cue extra carries a Python 3.11 to 3.12 marker, so installs on
   other versions skip cueaudit instead of failing.

@@ -3,7 +3,7 @@ message: "Cite the member package and version you used, not only this umbrella."
 title: "evalcheckverse"
 type: software
 date-released: 2026-12-29
-version: 0.1.2
+version: 0.1.3
 authors:
   - family-names: "Rangaraju"
     given-names: "Prabhu"

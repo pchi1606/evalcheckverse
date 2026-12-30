@@ -156,6 +156,6 @@ def test_get_unknown_and_cite_unknown():
 
 
 def test_version_is_current():
-    """The package version is 0.1.2 in this tree."""
+    """The package version is 0.1.3 in this tree."""
     import evalcheckverse
-    assert evalcheckverse.__version__ == "0.1.2"
+    assert evalcheckverse.__version__ == "0.1.3"

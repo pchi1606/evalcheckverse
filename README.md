@@ -55,7 +55,136 @@ Import each member by its own name, as before. One exception: the faithcheck-ai 
 
 ## Citation
 
-Cite the member package and the version you used. Never cite only the umbrella for work done by a member. judgeaudit has CRAN DOI 10.32614/CRAN.package.judgeaudit.
+Cite the member package and the version you used. Never cite only the umbrella for work done by a member. Each member keeps its own citation, license, and release record. Versions below were current on December 29, 2026. Always cite the version you actually used.
+
+### benchtruthai (core)
+
+- Version: 0.1.6
+- PyPI: https://pypi.org/project/benchtruthai/
+- Repository: https://github.com/pchi1606/benchmark-ground-truth-audit
+- License: composite. MIT for code and tooling, CC-BY-SA-4.0 for MAMO records, CC-BY-NC-4.0 for IndustryOR records. See its NOTICES file.
+- DOI: none
+
+```bibtex
+@software{rangaraju_benchtruthai,
+  author  = {Rangaraju, Prabhu},
+  title   = {benchtruthai: Score optimization modeling predictions against solver audited ground truth},
+  version = {0.1.6},
+  year    = {2026},
+  url     = {https://pypi.org/project/benchtruthai/}
+}
+```
+
+### parseaudit (core)
+
+- Version: 0.1.0
+- PyPI: https://pypi.org/project/parseaudit/
+- Repository: https://github.com/pchi1606/parseaudit
+- License: MIT
+- DOI: none
+
+```bibtex
+@software{rangaraju_parseaudit,
+  author  = {Rangaraju, Prabhu},
+  title   = {parseaudit: Rescore Saved Generations Under Stated Extraction Rules},
+  version = {0.1.0},
+  year    = {2026},
+  url     = {https://pypi.org/project/parseaudit/}
+}
+```
+
+### detectaudit (core)
+
+- Version: 0.1.0
+- PyPI: https://pypi.org/project/detectaudit/
+- Repository: https://github.com/pchi1606/detectaudit
+- License: MIT
+- DOI: none
+
+```bibtex
+@software{rangaraju_detectaudit,
+  author  = {Rangaraju, Prabhu},
+  title   = {detectaudit: Paired Stability Audit of Detector and Judge Scores},
+  version = {0.1.0},
+  year    = {2026},
+  url     = {https://pypi.org/project/detectaudit/}
+}
+```
+
+### cueaudit (extra)
+
+- Version: 0.1.4
+- PyPI: https://pypi.org/project/cueaudit/
+- Repository: https://github.com/pchi1606/cueaudit
+- License: MIT
+- DOI: none
+
+```bibtex
+@software{rangaraju_cueaudit,
+  author  = {Rangaraju, Prabhu},
+  title   = {cueaudit: a deterministic audit of multiple choice benchmark items for item writing flaws},
+  version = {0.1.4},
+  year    = {2026},
+  url     = {https://pypi.org/project/cueaudit/}
+}
+```
+
+### faithcheck-ai (extra)
+
+- Version: 0.1.2
+- PyPI: https://pypi.org/project/faithcheck-ai/
+- Repository: https://github.com/pchi1606/faithcheck-ai
+- License: MIT
+- DOI: none
+
+```bibtex
+@software{rangaraju_faithcheck_ai,
+  author  = {Rangaraju, Prabhu},
+  title   = {faithcheck-ai},
+  version = {0.1.2},
+  year    = {2026},
+  url     = {https://pypi.org/project/faithcheck-ai/}
+}
+```
+
+### judgeaudit (R sister)
+
+- Version: 0.1.0 on CRAN
+- CRAN: https://CRAN.R-project.org/package=judgeaudit
+- Repository: https://github.com/pchi1606/judgeaudit
+- License: MIT
+- DOI: 10.32614/CRAN.package.judgeaudit
+
+```bibtex
+@software{rangaraju_judgeaudit,
+  author  = {Rangaraju, Prabhu},
+  title   = {judgeaudit},
+  version = {0.1.0},
+  year    = {2026},
+  doi     = {10.32614/CRAN.package.judgeaudit},
+  url     = {https://CRAN.R-project.org/package=judgeaudit}
+}
+```
+
+### evalcheckverse (umbrella)
+
+Cite the umbrella only for the umbrella itself, for example its install or registry. For member work, cite the member above.
+
+- Version: 0.1.4
+- PyPI: https://pypi.org/project/evalcheckverse/
+- Repository: https://github.com/pchi1606/evalcheckverse
+- License: MIT
+- DOI: none
+
+```bibtex
+@software{rangaraju_evalcheckverse,
+  author  = {Rangaraju, Prabhu},
+  title   = {evalcheckverse},
+  version = {0.1.4},
+  year    = {2026},
+  url     = {https://pypi.org/project/evalcheckverse/}
+}
+```
 
 ## Why separate
 

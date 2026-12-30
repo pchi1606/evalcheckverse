@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.4 (2026-12-29)
+
+- Citation section lists each individual package with version,
+  repository, PyPI or CRAN link, license, DOI where one exists,
+  and a BibTeX entry per package.
+- Docs only. No code behavior or member list change.
+
 ## 0.1.3 (2026-12-29)
 
 - Clearer description: three core packages, two extras, simple
